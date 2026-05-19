@@ -1,0 +1,17 @@
+{
+  "name": "persona5-api",
+  "version": "1.0.0",
+  "description": "API template for getting information about all the personas from Persona 5 Royal",
+  "main": "server.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node server.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "express": "^5.2.1"
+  }
+}
