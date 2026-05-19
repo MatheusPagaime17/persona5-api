@@ -1,142 +1,93 @@
-# Persona 5 API
+<div align="center">
 
-<img src="https://media4.giphy.com/media/v1.Y2lkPTc5MGI3NjExamUxZGZqcnFncTlrbzdwMGxqdW94OXg1bXpudXZkbDA2N2ZiZmI5cSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/OovKvQaKzwzLy/giphy.gif" alt="banner gif">
+```
+╔══════════════════════════════════════════════════════════╗
+║                                                          ║
+║     ♠   P E R S O N A  5  A P I   ♦                      ║
+║         Compêndio de Personas — P5 Royal                 ║
+║                                                          ║
+╚══════════════════════════════════════════════════════════╝
+```
 
+![status](https://img.shields.io/badge/STATUS-ONLINE-red?style=flat-square&labelColor=000000)
+![method](https://img.shields.io/badge/METHOD-READ--ONLY-black?style=flat-square&labelColor=cc0000)
+![format](https://img.shields.io/badge/FORMAT-JSON-red?style=flat-square&labelColor=000000)
+![host](https://img.shields.io/badge/HOST-RENDER-black?style=flat-square&labelColor=cc0000)
 
-
-## Table of Contents
-
-- Overview
-- Features
-- Tech Used
-- How to Use
-- API Endpoints
-- About the Data
-- Future Features
-- Disclaimer
-
----
-
-# ♠️ Overview
-
-Persona 5 API is a read-only REST API that provides detailed information about Personas from Persona 5 Royal.
-
-Its purpose is to serve as an accessible and easy-to-use "Persona compendium", allowing developers and fans to retrieve information about Personas through simple HTTP requests.
-
-Each Persona contains several important in-game attributes, including:
-
-- Arcana
-- Base stats
-- Resistances
-- Weaknesses
-- Traits
-- Levels
-- And more
-
-The API currently focuses on Persona data only and does not yet include:
-
-- Fusion recipes
-- Skill movesets
-- Negotiation data
-- Item drops
-- Prices
-
-These may be added in future updates.
+</div>
 
 ---
 
-# ♥️ Features
+## OVERVIEW
 
-- List all Personas from Persona 5 Royal
-- Query specific Personas by name
-- Simple REST architecture
-- JSON responses
-- Public hosted API
-- Lightweight and easy to integrate
-- Beginner-friendly endpoints
+> *"Você tocou a sujeira do mundo e despertou para a verdade..."*
 
----
+A **Persona 5 API** é uma REST API read-only que fornece dados detalhados sobre as Personas de *Persona 5 Royal*.
 
-# ♣️ Tech Used
+Funciona como um **Compêndio de Personas** acessível via HTTP, pensado para devs e fãs da série.
 
-- Node.js
-- Express.js
-- JSON Database
-- Render Hosting
+Cada Persona inclui:
+
+- `arcana` `stats base` `resistências` `fraquezas` `traits` `nível inicial`
+
+> ⚠️ Fusões, movesets, negociações e drops ainda não estão incluídos — mas estão planejados.
 
 ---
 
-# ♦️ How to Use
+## FEATURES
 
-As a read-only API, all requests are made using the `GET` method.
+| ♦ | Feature |
+|---|---------|
+| ✦ | Lista todas as Personas de P5 Royal |
+| ✦ | Busca por nome específico |
+| ✦ | Arquitetura REST simples |
+| ✦ | Respostas em JSON |
+| ✦ | API pública hospedada |
+| ✦ | Fácil de integrar — perfeito para iniciantes |
 
-Simply access one of the endpoints using your browser, Postman, Insomnia or any HTTP client to receive a JSON response.
+---
 
-## Base URL
+## TECH
 
-```txt
+```
+  ┌─────────────────────────────┐
+  │  Runtime   →  Node.js       │
+  │  Framework →  Express.js    │
+  │  Banco     →  JSON          │
+  │  Hosting   →  Render        │
+  └─────────────────────────────┘
+```
+
+---
+
+## COMO USAR
+
+Todas as requisições são feitas via `GET`. Use o navegador, Postman, Insomnia ou qualquer cliente HTTP.
+
+**Base URL:**
+```
 https://mpppersona5-api.onrender.com
 ```
 
 ---
 
-# About the Data
+## ENDPOINTS
 
-The data used in this API was gathered from various Persona/Megami Tensei community resources and in-game references.
-
-This project was created for educational and entertainment purposes only.
-
-All Persona/Megami Tensei related content belongs to Atlus Co., Ltd.
-
-No copyright infringement intended.
-
----
-
-# 👁️‍🗨️ API Endpoints
-
-There are currently three main endpoints available:
-
----
-
-# `/`
-
-Root endpoint.
-
-Returns the API status.
-
-## Example Request
-
-```http
-GET /
-```
-
-## Example Response
+### `GET /`
+> Retorna o status da API.
 
 ```json
-{
-  "status": "API online"
-}
+{ "status": "API online" }
 ```
 
 ---
 
-# `/personas/`
+### `GET /personas/`
+> Retorna todas as Personas do banco de dados.
 
-Returns a complete list of all Personas available in the database.
-
-## Example Request
-
-```http
-GET /personas/
 ```
-
-## Example URL
-
-```txt
 https://mpppersona5-api.onrender.com/personas/
 ```
-
-## Example Response
 
 ```json
 [
@@ -150,13 +101,8 @@ https://mpppersona5-api.onrender.com/personas/
     "endurance": 2,
     "agility": 3,
     "luck": 1,
-    "weak": [
-      "Ice",
-      "Bless"
-    ],
-    "resists": [
-      "Curse"
-    ],
+    "weak": ["Ice", "Bless"],
+    "resists": ["Curse"],
     "nullifies": [],
     "reflects": [],
     "absorbs": []
@@ -166,23 +112,12 @@ https://mpppersona5-api.onrender.com/personas/
 
 ---
 
-# `/personas/{persona-name}`
+### `GET /personas/{nome}`
+> Retorna os dados de uma Persona específica.
 
-Returns data for a single Persona.
-
-## Example Request
-
-```http
-GET /personas/arsene
 ```
-
-## Example URL
-
-```txt
 https://mpppersona5-api.onrender.com/personas/arsene
 ```
-
-## Example Response
 
 ```json
 {
@@ -195,109 +130,90 @@ https://mpppersona5-api.onrender.com/personas/arsene
   "endurance": 2,
   "agility": 3,
   "luck": 1,
-  "weak": [
-    "Ice",
-    "Bless"
-  ],
-  "resists": [
-    "Curse"
-  ],
+  "weak": ["Ice", "Bless"],
+  "resists": ["Curse"],
   "nullifies": [],
   "reflects": [],
   "absorbs": []
 }
 ```
 
----
-
-# JSON Structure
-
-Below is a brief explanation of each JSON field:
-
-| Field | Description |
-|---|---|
-| name | Persona name |
-| arcana | Persona arcana |
-| level | Starting level |
-| trait | Persona trait |
-| strength | Base strength stat |
-| magic | Base magic stat |
-| endurance | Base endurance stat |
-| agility | Base agility stat |
-| luck | Base luck stat |
-| weak | Weaknesses |
-| resists | Resistances |
-| nullifies | Nullified elements |
-| reflects | Reflected elements |
-| absorbs | Absorbed elements |
-
----
-
-# Error Responses
-
-## Persona not found
-
-If the requested Persona does not exist:
-
+**Persona não encontrada:**
 ```json
-{
-  "error": "Persona não encontrada"
-}
+{ "error": "Persona não encontrada" }
 ```
 
 ---
 
-# Example Usage
+## SCHEMA
 
-## JavaScript Fetch
+| Campo | Tipo | Descrição |
+|-------|------|-----------|
+| `name` | string | Nome da Persona |
+| `arcana` | string | Arcana da Persona |
+| `level` | number | Nível inicial |
+| `trait` | string | Trait da Persona |
+| `strength` | number | Stat base de força |
+| `magic` | number | Stat base de magia |
+| `endurance` | number | Stat base de resistência |
+| `agility` | number | Stat base de agilidade |
+| `luck` | number | Stat base de sorte |
+| `weak` | array | Fraquezas elementais |
+| `resists` | array | Resistências |
+| `nullifies` | array | Elementos nulificados |
+| `reflects` | array | Elementos refletidos |
+| `absorbs` | array | Elementos absorvidos |
 
+---
+
+## EXEMPLOS
+
+**JavaScript**
 ```js
 fetch("https://mpppersona5-api.onrender.com/personas/arsene")
-  .then(response => response.json())
+  .then(res => res.json())
   .then(data => console.log(data));
 ```
 
----
-
-## Python
-
+**Python**
 ```python
 import requests
 
-response = requests.get(
-    "https://mpppersona5-api.onrender.com/personas/arsene"
-)
-
+response = requests.get("https://mpppersona5-api.onrender.com/personas/arsene")
 print(response.json())
 ```
 
 ---
 
-# Future Features
+## ♦ FUTURAS FEATURES
 
-Planned future additions:
-
-- Fusion recipes
-- Skills and movesets
-- Persona descriptions
-- Search filters
-- Arcana filtering
-- Pagination
-- Swagger documentation
-- API versioning
+```
+  [ ] Receitas de fusão          [ ] Filtro por Arcana
+  [ ] Skills e movesets          [ ] Paginação
+  [ ] Descrições de Personas     [ ] Documentação Swagger
+  [ ] Filtros de busca           [ ] Versionamento de API
+```
 
 ---
 
-# Disclaimer
+## SOBRE OS DADOS
 
-Persona 5 API was created for educational and personal project purposes only at Universidade São Judas Tadeu.
+Os dados foram coletados de recursos das comunidades Persona e Megami Tensei e referências do próprio jogo.  
+Projeto criado para fins educacionais na **Universidade São Judas Tadeu**.
 
-Persona, Shin Megami Tensei and all related assets belong to Atlus Co., Ltd.
-
-This project is not affiliated with Atlus in any way.
+> Todo o conteúdo relacionado a Persona/Megami Tensei pertence à **Atlus Co., Ltd.**  
+> Este projeto não é afiliado à Atlus de nenhuma forma.
+> NÃO ME PROCESSEM.
 
 ---
 
-# Author
+<div align="center">
 
-Created by Matheus Pagaime based on https://github.com/luyluish/persona-compendium from luyluish
+```
+♠ ♥ ♣ ♦
+```
+
+*Criado por **Matheus Pagaime***  
+*Baseado em [persona-compendium](https://github.com/luyluish/persona-compendium) por luyluish*
+
+</div>
