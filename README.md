@@ -215,5 +215,7 @@ Projeto criado para fins educacionais na **Universidade São Judas Tadeu**.
 
 *Criado por **Matheus Pagaime***  
 *Baseado em [persona-compendium](https://github.com/luyluish/persona-compendium) por luyluish*
+# License
 
+This project is licensed under the MIT License.
 </div>
