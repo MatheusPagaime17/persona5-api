@@ -1,45 +1,78 @@
-const express = require("express");
-const personas = require("./personaMap.json");
+require('dotenv').config();
+
+const express = require('express');
+const fs = require('fs');
+const path = require('path');
 
 const app = express();
+
 const PORT = process.env.PORT || 3000;
+const DATA_PATH = process.env.DATA_PATH;
 
-// rota principal
-app.get("/", (req, res) => {
-  res.json({
-    message: "Persona API Online"
-  });
+// Middleware
+app.use(express.json());
+
+// Função segura para carregar JSON
+function loadPersonaData() {
+    try {
+        const fullPath = path.resolve(DATA_PATH);
+
+        if (!fs.existsSync(fullPath)) {
+            throw new Error('Arquivo de dados não encontrado.');
+        }
+
+        const rawData = fs.readFileSync(fullPath, 'utf-8');
+
+        const parsedData = JSON.parse(rawData);
+
+        if (!Array.isArray(parsedData)) {
+            throw new Error('Formato inválido: esperado um array.');
+        }
+
+        return parsedData;
+    } catch (error) {
+        console.error('Erro ao carregar dados:', error.message);
+        return [];
+    }
+}
+
+// Rota principal
+app.get('/', (req, res) => {
+    res.send('Persona 5 API está rodando!');
 });
 
-// listar todas personas
-app.get("/personas", (req, res) => {
-  res.json(personas);
+// Buscar todas as personas
+app.get('/personas', (req, res) => {
+    const personas = loadPersonaData();
+    res.json(personas);
 });
 
-// buscar persona por nome
-app.get("/personas/:name", (req, res) => {
-  const persona = personas.find(
-    p => p.name.toLowerCase() === req.params.name.toLowerCase()
-  );
+// Buscar persona por nome
+app.get('/personas/:name', (req, res) => {
+    const personas = loadPersonaData();
 
-  if (!persona) {
-    return res.status(404).json({
-      error: "Persona não encontrada"
+    const persona = personas.find(
+        p => p.name.toLowerCase() === req.params.name.toLowerCase()
+    );
+
+    if (!persona) {
+        return res.status(404).json({
+            error: 'Persona não encontrada'
+        });
+    }
+
+    res.json(persona);
+});
+
+// Middleware de erro
+app.use((err, req, res, next) => {
+    console.error(err.stack);
+
+    res.status(500).json({
+        error: 'Erro interno do servidor'
     });
-  }
-
-  res.json(persona);
-});
-
-// buscar por arcana
-app.get("/arcana/:arcana", (req, res) => {
-  const results = personas.filter(
-    p => p.arcana.toLowerCase() === req.params.arcana.toLowerCase()
-  );
-
-  res.json(results);
 });
 
 app.listen(PORT, () => {
-  console.log(`API rodando na porta ${PORT}`);
+    console.log(`Servidor rodando na porta ${PORT}`);
 });
