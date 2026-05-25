@@ -1,53 +1,39 @@
 require('dotenv').config();
 
 const express = require('express');
-const fs = require('fs');
-const path = require('path');
 
 const app = express();
-
 const PORT = process.env.PORT || 3000;
-const DATA_PATH = process.env.DATA_PATH;
 
-// Middleware
 app.use(express.json());
 
-// Função segura para carregar JSON
 function loadPersonaData() {
     try {
-        const fullPath = path.resolve(DATA_PATH);
-
-        if (!fs.existsSync(fullPath)) {
-            throw new Error('Arquivo de dados não encontrado.');
+        if (!process.env.PERSONA_DATA) {
+            throw new Error("PERSONA_DATA não definida");
         }
 
-        const rawData = fs.readFileSync(fullPath, 'utf-8');
+        const data = JSON.parse(process.env.PERSONA_DATA);
 
-        const parsedData = JSON.parse(rawData);
-
-        if (!Array.isArray(parsedData)) {
-            throw new Error('Formato inválido: esperado um array.');
+        if (!Array.isArray(data)) {
+            throw new Error("Formato inválido");
         }
 
-        return parsedData;
+        return data;
     } catch (error) {
-        console.error('Erro ao carregar dados:', error.message);
+        console.error("Erro:", error.message);
         return [];
     }
 }
 
-// Rota principal
 app.get('/', (req, res) => {
     res.send('Persona 5 API está rodando!');
 });
 
-// Buscar todas as personas
 app.get('/personas', (req, res) => {
-    const personas = loadPersonaData();
-    res.json(personas);
+    res.json(loadPersonaData());
 });
 
-// Buscar persona por nome
 app.get('/personas/:name', (req, res) => {
     const personas = loadPersonaData();
 
@@ -62,15 +48,6 @@ app.get('/personas/:name', (req, res) => {
     }
 
     res.json(persona);
-});
-
-// Middleware de erro
-app.use((err, req, res, next) => {
-    console.error(err.stack);
-
-    res.status(500).json({
-        error: 'Erro interno do servidor'
-    });
 });
 
 app.listen(PORT, () => {
