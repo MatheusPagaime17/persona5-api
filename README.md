@@ -1,18 +1,18 @@
 <div align="center">
 
-```
+```text
 ╔══════════════════════════════════════════════════════════╗
 ║                                                          ║
 ║     ♠   P E R S O N A  5  A P I   ♦                      ║
-║         Compêndio de Personas — P5 Royal                 ║
+║         Persona Compendium — P5 Royal                    ║
 ║                                                          ║
 ╚══════════════════════════════════════════════════════════╝
 ```
 
-![status](https://img.shields.io/badge/STATUS-ONLINE-red?style=flat-square&labelColor=000000)
-![method](https://img.shields.io/badge/METHOD-READ--ONLY-black?style=flat-square&labelColor=cc0000)
-![format](https://img.shields.io/badge/FORMAT-JSON-red?style=flat-square&labelColor=000000)
-![host](https://img.shields.io/badge/HOST-RENDER-black?style=flat-square&labelColor=cc0000)
+![status](https://img.shields.io/badge/STATUS-ONLINE-red?style=flat-square\&labelColor=000000)
+![method](https://img.shields.io/badge/METHOD-READ--ONLY-black?style=flat-square\&labelColor=cc0000)
+![format](https://img.shields.io/badge/FORMAT-JSON-red?style=flat-square\&labelColor=000000)
+![host](https://img.shields.io/badge/HOST-RENDER-black?style=flat-square\&labelColor=cc0000)
 
 </div>
 
@@ -20,52 +20,53 @@
 
 ## OVERVIEW
 
-> *"Você tocou a sujeira do mundo e despertou para a verdade..."*
+> *"You touched the filth of the world and awakened to the truth..."*
 
-A **Persona 5 API** é uma REST API read-only que fornece dados detalhados sobre as Personas de *Persona 5 Royal*.
+The **Persona 5 API** is a read-only REST API that provides detailed data about Personas from *Persona 5 Royal*.
 
-Funciona como um **Compêndio de Personas** acessível via HTTP, pensado para devs e fãs da série.
+It works as a **Persona Compendium** accessible through HTTP, designed for both developers and fans of the series.
 
-Cada Persona inclui:
+Each Persona includes:
 
-- `arcana` `stats base` `resistências` `fraquezas` `traits` `nível inicial`
+* `arcana` `base stats` `resistances` `weaknesses` `traits` `starting level`
 
-> ⚠️ Fusões, movesets, negociações e drops ainda não estão incluídos — mas estão planejados.
+> ⚠️ Fusion recipes, skill sets, negotiations, and drops are not included.
 
 ---
 
 ## FEATURES
 
-| ♦ | Feature |
-|---|---------|
-| ✦ | Lista todas as Personas de P5 Royal |
-| ✦ | Busca por nome específico |
-| ✦ | Arquitetura REST simples |
-| ✦ | Respostas em JSON |
-| ✦ | API pública hospedada |
-| ✦ | Fácil de integrar — perfeito para iniciantes |
+| ♦ | Feature                                   |
+| - | ----------------------------------------- |
+| ✦ | Lists all Personas from P5 Royal          |
+| ✦ | Search by specific name                   |
+| ✦ | Simple REST architecture                  |
+| ✦ | JSON responses                            |
+| ✦ | Publicly hosted API                       |
+| ✦ | Easy to integrate — perfect for beginners |
 
 ---
 
 ## TECH
 
-```
+```text
   ┌─────────────────────────────┐
   │  Runtime   →  Node.js       │
   │  Framework →  Express.js    │
-  │  Banco     →  JSON          │
+  │  Database  →  JSON          │
   │  Hosting   →  Render        │
   └─────────────────────────────┘
 ```
 
 ---
 
-## COMO USAR
+## HOW TO USE
 
-Todas as requisições são feitas via `GET`. Use o navegador, Postman, Insomnia ou qualquer cliente HTTP.
+All requests are made using `GET`. Use a browser, Postman, Insomnia, or any HTTP client.
 
 **Base URL:**
-```
+
+```text
 https://mpppersona5-api.onrender.com
 ```
 
@@ -74,7 +75,8 @@ https://mpppersona5-api.onrender.com
 ## ENDPOINTS
 
 ### `GET /`
-> Retorna o status da API.
+
+> Returns the API status.
 
 ```json
 { "status": "API online" }
@@ -83,9 +85,10 @@ https://mpppersona5-api.onrender.com
 ---
 
 ### `GET /personas/`
-> Retorna todas as Personas do banco de dados.
 
-```
+> Returns all Personas from the database.
+
+```text
 https://mpppersona5-api.onrender.com/personas/
 ```
 
@@ -112,10 +115,11 @@ https://mpppersona5-api.onrender.com/personas/
 
 ---
 
-### `GET /personas/{nome}`
-> Retorna os dados de uma Persona específica.
+### `GET /personas/{name}`
 
-```
+> Returns data for a specific Persona.
+
+```text
 https://mpppersona5-api.onrender.com/personas/arsene
 ```
 
@@ -138,37 +142,39 @@ https://mpppersona5-api.onrender.com/personas/arsene
 }
 ```
 
-**Persona não encontrada:**
+**Persona not found:**
+
 ```json
-{ "error": "Persona não encontrada" }
+{ "error": "Persona not found" }
 ```
 
 ---
 
 ## SCHEMA
 
-| Campo | Tipo | Descrição |
-|-------|------|-----------|
-| `name` | string | Nome da Persona |
-| `arcana` | string | Arcana da Persona |
-| `level` | number | Nível inicial |
-| `trait` | string | Trait da Persona |
-| `strength` | number | Stat base de força |
-| `magic` | number | Stat base de magia |
-| `endurance` | number | Stat base de resistência |
-| `agility` | number | Stat base de agilidade |
-| `luck` | number | Stat base de sorte |
-| `weak` | array | Fraquezas elementais |
-| `resists` | array | Resistências |
-| `nullifies` | array | Elementos nulificados |
-| `reflects` | array | Elementos refletidos |
-| `absorbs` | array | Elementos absorvidos |
+| Field       | Type   | Description          |
+| ----------- | ------ | -------------------- |
+| `name`      | string | Persona name         |
+| `arcana`    | string | Persona Arcana       |
+| `level`     | number | Starting level       |
+| `trait`     | string | Persona trait        |
+| `strength`  | number | Base Strength stat   |
+| `magic`     | number | Base Magic stat      |
+| `endurance` | number | Base Endurance stat  |
+| `agility`   | number | Base Agility stat    |
+| `luck`      | number | Base Luck stat       |
+| `weak`      | array  | Elemental weaknesses |
+| `resists`   | array  | Resistances          |
+| `nullifies` | array  | Nullified elements   |
+| `reflects`  | array  | Reflected elements   |
+| `absorbs`   | array  | Absorbed elements    |
 
 ---
 
-## EXEMPLOS
+## EXAMPLES
 
 **JavaScript**
+
 ```js
 fetch("https://mpppersona5-api.onrender.com/personas/arsene")
   .then(res => res.json())
@@ -176,6 +182,7 @@ fetch("https://mpppersona5-api.onrender.com/personas/arsene")
 ```
 
 **Python**
+
 ```python
 import requests
 
@@ -185,37 +192,31 @@ print(response.json())
 
 ---
 
-## ♦ FUTURAS FEATURES
+## ABOUT THE DATA
 
-```
-  [ ] Receitas de fusão          [ ] Filtro por Arcana
-  [ ] Skills e movesets          [ ] Paginação
-  [ ] Descrições de Personas     [ ] Documentação Swagger
-  [ ] Filtros de busca           [ ] Versionamento de API
-```
+The data was collected from Persona and Megami Tensei community resources and Wiki, as well as references from the game itself.
+This project was created for educational purposes at **São Judas Tadeu University**.
 
----
-
-## SOBRE OS DADOS
-
-Os dados foram coletados de recursos das comunidades Persona e Megami Tensei e referências do próprio jogo.  
-Projeto criado para fins educacionais na **Universidade São Judas Tadeu**.
-
-> Todo o conteúdo relacionado a Persona/Megami Tensei pertence à **Atlus Co., Ltd.**  
-> Este projeto não é afiliado à Atlus de nenhuma forma.
-> NÃO ME PROCESSEM.
+> All Persona/Megami Tensei-related content belongs to **Atlus Co., Ltd.**
+> This project is not affiliated with Atlus in any way.
+> PLEASE DON'T SUE ME.
 
 ---
 
 <div align="center">
 
-```
+```text
 ♠ ♥ ♣ ♦
 ```
 
-*Criado por **Matheus Pagaime***  
-*Baseado em [persona-compendium](https://github.com/luyluish/persona-compendium) por luyluish*
+*Created by **Matheus Pagaime***
+*Based on [persona-compendium](https://github.com/luyluish/persona-compendium) by luyluish*
+
+
+![Take your time](https://i.pinimg.com/originals/78/96/d7/7896d7e77eced1dde1f90ddcb7a5c54f.gif)
+
 # License
 
 This project is licensed under the MIT License.
+
 </div>
